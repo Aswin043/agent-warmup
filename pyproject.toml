@@ -1,0 +1,21 @@
+[project]
+name = "agent-warmup"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "aput0225", email = "aput0225@uni.sydney.edu.au" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "openai>=3.66.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+agent-warmup = "agent_warmup:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
