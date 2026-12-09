@@ -6,9 +6,12 @@ from pydantic import BaseModel
 
 load_dotenv()
 client = genai.Client()
+class SubQ(BaseModel):
+    qs:str
+    priority: int
 
 class Plan(BaseModel):
-    sub_q : list[str]
+    sub_q : list[SubQ]
     needs_cnt_evi: bool
 
 response = client.models.generate_content(
@@ -24,6 +27,6 @@ response = client.models.generate_content(
 plan = response.parsed
 for q in plan.sub_q:
     print("-",q)
-print("counter-evidence needed:", plan.needs.cnt.evi)
+print("counter-evidence needed:", plan.needs_cnt_evi)
 
 
